@@ -11,6 +11,10 @@
     <color name="success_green">#4CAF50</color>
     <color name="error_red">#F44336</color>
     <color name="warning_orange">#FF9800</color>
+    <color name="gray">#888888</color>
+    <color name="blue">#1A6FCB</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
 
     <!-- Background Colors -->
     <color name="background_white">#FFFFFF</color>

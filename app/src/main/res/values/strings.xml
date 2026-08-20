@@ -6,8 +6,8 @@
 
     <!-- Splash & Launch -->
     <string name="welcome_message">Welcome to Sismoya Water</string>
-    <string name="clean_water_tagline">Clean, cold, and refreshing water delivered to you</string>
-    <string name="delivery_description">Get fresh water delivered to your doorstep in easy steps.</string>
+    <string name="clean_water_tagline">Clean and refreshing water delivered to you</string>
+    <string name="delivery_description">Safe and refreshing drinking water for your family and community.</string>
 
     <!-- Navigation -->
     <string name="login">Login</string>
@@ -27,16 +27,16 @@
     <string name="confirm_new_password">Confirm New Password</string>
 
     <!-- Hints -->
-    <string name="hint_username_email">Enter your username/email</string>
+    <string name="hint_username_email">Enter your username or email</string>
     <string name="hint_password">Enter your password</string>
-    <string name="hint_code">Enter 6-digit code</string>
+    <string name="hint_code">Enter code</string>
 
     <!-- Password Recovery -->
     <string name="forgot_password">Forgot Password?</string>
     <string name="forgot_password_title">Forgot Password</string>
     <string name="forgot_password_desc">Please provide your email address to reset your account password.</string>
     <string name="verify_code">Verify Code</string>
-    <string name="verify_code_desc">Check your email. A verification code has been sent.\nEnter the code here to continue.</string>
+    <string name="verify_code_desc">Check your email. A confirmation code has been sent. </string>
     <string name="reset_password">Reset Password</string>
     <string name="reset_password_desc">Create a new password</string>
     <string name="send_code">Send Code</string>

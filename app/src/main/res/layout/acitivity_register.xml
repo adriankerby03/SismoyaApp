@@ -1,196 +1,446 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gradient_background"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:background="#FFFFFF">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/padding_xl">
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
 
-        <!-- Logo -->
-        <ImageView
-            android:id="@+id/iv_logo"
-            android:layout_width="@dimen/logo_size_small"
-            android:layout_height="@dimen/logo_size_small"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="@dimen/margin_xl"
-            android:src="@drawable/sismoya_logo"
-            android:contentDescription="@string/app_name" />
+        <!-- Header Bar with Back Button & Logo -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp">
 
-        <!-- Title -->
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center_vertical|start"
+                android:src="?attr/actionModeCloseDrawable"
+                app:tint="#000000" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/iv_logo"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/logo"
+                    android:contentDescription="@string/app_name" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="SISMOYA"
+                    android:textColor="#000000"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!-- Main Screen Title -->
         <TextView
             android:id="@+id/tv_title"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/iv_logo"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="@dimen/margin_large"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
             android:text="@string/register"
-            android:textColor="@android:color/white"
-            android:textSize="@dimen/text_size_display"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto_bold" />
+            android:textColor="@color/black"
+            android:textSize="28sp"
+            android:textStyle="bold" />
 
         <!-- Form Container -->
         <LinearLayout
             android:id="@+id/form_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/tv_title"
-            android:layout_marginTop="@dimen/margin_xl"
+            android:layout_marginTop="24dp"
             android:orientation="vertical">
 
             <!-- First & Last Name Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="@dimen/margin_medium">
+                android:orientation="horizontal">
 
                 <!-- First Name -->
-                <EditText
-                    android:id="@+id/et_first_name"
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/edittext_height"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/edittext_background"
-                    android:hint="@string/first_name"
-                    android:inputType="textPersonName"
-                    android:paddingHorizontal="@dimen/padding_medium"
-                    android:textColor="@color/text_dark"
-                    android:textColorHint="@color/hint_color"
-                    android:fontFamily="@font/r_regular" />
+                    android:layout_marginEnd="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="First Name"
+                        android:textColor="#000000"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:cardBackgroundColor="#F9F9F9"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#E0E0E0"
+                        app:strokeWidth="1dp">
+
+                        <EditText
+                            android:id="@+id/et_first_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:hint="@string/first_name"
+                            android:inputType="textPersonName"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="12dp"
+                            android:textColor="#000000"
+                            android:textColorHint="#9E9E9E"
+                            android:textSize="14sp" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
 
                 <!-- Last Name -->
-                <EditText
-                    android:id="@+id/et_last_name"
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/edittext_height"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/edittext_background"
-                    android:hint="@string/last_name"
-                    android:inputType="textPersonName"
-                    android:paddingHorizontal="@dimen/padding_medium"
-                    android:textColor="@color/text_dark"
-                    android:textColorHint="@color/hint_color"
-                    android:fontFamily="@font/r_regular" />
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Last Name"
+                        android:textColor="#000000"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:cardBackgroundColor="#F9F9F9"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#E0E0E0"
+                        app:strokeWidth="1dp">
+
+                        <EditText
+                            android:id="@+id/et_last_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:hint="@string/last_name"
+                            android:inputType="textPersonName"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="12dp"
+                            android:textColor="#000000"
+                            android:textColorHint="#9E9E9E"
+                            android:textSize="14sp" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
 
             </LinearLayout>
 
-
-            <!-- Email -->
-            <EditText
-                android:id="@+id/et_email"
+            <!-- Email Label & Field -->
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/edittext_height"
-                android:layout_marginBottom="@dimen/margin_medium"
-                android:background="@drawable/edittext_background"
-                android:hint="@string/email"
-                android:inputType="textEmailAddress"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:textColor="@color/text_dark"
-                android:textColorHint="@color/hint_color"
-                android:fontFamily="@font/r_regular" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Email Address"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
-            <!-- Contact Number -->
-            <EditText
-                android:id="@+id/et_contact_no"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/edittext_height"
-                android:layout_marginBottom="@dimen/margin_medium"
-                android:background="@drawable/edittext_background"
-                android:hint="@string/contact_no"
-                android:inputType="phone"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:textColor="@color/text_dark"
-                android:textColorHint="@color/hint_color"
-                android:fontFamily="@font/r_regular" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#F9F9F9"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp">
 
-            <!-- Username -->
-            <EditText
-                android:id="@+id/et_username"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/edittext_height"
-                android:layout_marginBottom="@dimen/margin_medium"
-                android:background="@drawable/edittext_background"
-                android:hint="@string/username"
-                android:inputType="text"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:textColor="@color/text_dark"
-                android:textColorHint="@color/hint_color"
-                android:fontFamily="@font/r_regular" />
+                <EditText
+                    android:id="@+id/et_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="@string/email"
+                    android:inputType="textEmailAddress"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="#000000"
+                    android:textColorHint="#9E9E9E"
+                    android:textSize="14sp" />
 
-            <!-- Password -->
-            <EditText
-                android:id="@+id/et_password"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/edittext_height"
-                android:layout_marginBottom="@dimen/margin_medium"
-                android:background="@drawable/edittext_background"
-                android:hint="@string/password"
-                android:inputType="textPassword"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:textColor="@color/text_dark"
-                android:textColorHint="@color/hint_color"
-                android:fontFamily="@font/r_regular" />
+            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Confirm Password -->
-            <EditText
-                android:id="@+id/et_confirm_password"
+            <!-- Contact Number Label & Field -->
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/edittext_height"
-                android:layout_marginBottom="@dimen/margin_large"
-                android:background="@drawable/edittext_background"
-                android:hint="@string/confirm_password"
-                android:inputType="textPassword"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:textColor="@color/text_dark"
-                android:textColorHint="@color/hint_color"
-                android:fontFamily="@font/r_regular" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Contact Number"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#F9F9F9"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp">
+
+                <EditText
+                    android:id="@+id/et_contact_no"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="@string/contact_no"
+                    android:inputType="phone"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="#000000"
+                    android:textColorHint="#9E9E9E"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Username Label & Field -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Username"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#F9F9F9"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp">
+
+                <EditText
+                    android:id="@+id/et_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="@string/username"
+                    android:inputType="text"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="#000000"
+                    android:textColorHint="#9E9E9E"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Password Label & Field -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Password"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#F9F9F9"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp">
+
+                <EditText
+                    android:id="@+id/et_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="@string/password"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="#000000"
+                    android:textColorHint="#9E9E9E"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Confirm Password Label & Field -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Confirm Password"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#F9F9F9"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp">
+
+                <EditText
+                    android:id="@+id/et_confirm_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="@string/confirm_password"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="#000000"
+                    android:textColorHint="#9E9E9E"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Sign Up Button -->
             <Button
                 android:id="@+id/btn_sign_up"
-                style="@style/PrimaryButton"
-                android:layout_marginBottom="@dimen/margin_large"
-                android:text="@string/sign_up" />
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="28dp"
+                android:backgroundTint="#1E78D6"
+                android:text="@string/sign_up"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="16dp" />
+
+            <!-- "or" Divider Line -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#E0E0E0" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:text="or"
+                    android:textColor="#9E9E9E"
+                    android:textSize="14sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#E0E0E0" />
+
+            </LinearLayout>
 
             <!-- Login Link -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_marginTop="20dp"
                 android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/already_have_account"
-                    android:textColor="@android:color/white"
-                    android:textSize="@dimen/text_size_medium"
-                    android:fontFamily="@font/r_regular" />
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tv_login"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:text="@string/login"
-                    android:textColor="@android:color/white"
-                    android:textSize="@dimen/text_size_medium"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/r_medium"
+                    android:layout_marginStart="6dp"
                     android:background="?attr/selectableItemBackground"
-                    android:padding="@dimen/padding_tiny" />
+                    android:padding="4dp"
+                    android:text="@string/login"
+                    android:textColor="#1E78D6"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
 
         </LinearLayout>
 
-    </RelativeLayout>
+        <!-- Spacer to push footer down -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp" />
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="© 2025 Sismoya"
+            android:textColor="#9E9E9E"
+            android:textSize="13sp" />
+
+    </LinearLayout>
 
 </ScrollView>

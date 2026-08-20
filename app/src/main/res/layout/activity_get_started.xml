@@ -1,102 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gradient_background">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:background="#FFFFFF">
 
-    <!-- Top Logo -->
-    <ImageView
-        android:id="@+id/iv_logo_top"
-        android:layout_width="@dimen/logo_size_medium"
-        android:layout_height="@dimen/logo_size_medium"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="100dp"
-        android:src="@drawable/sismoya_logo"
-        android:contentDescription="@string/app_name" />
-
-    <!-- Water Container Illustration -->
-    <ImageView
-        android:id="@+id/iv_water_container"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:layout_below="@id/iv_logo_top"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="40dp"
-        android:src="@drawable/water_container_illustration"
-        android:contentDescription="Water Container" />
-
-    <!-- Main Title -->
-    <TextView
-        android:id="@+id/tv_main_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/iv_water_container"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="@dimen/margin_xl"
-        android:text="Clean, cold, and refreshing"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/text_size_title"
-        android:textStyle="bold"
-        android:fontFamily="@font/roboto_bold"
-        android:gravity="center" />
-
-    <!-- Subtitle -->
-    <TextView
-        android:id="@+id/tv_subtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/tv_main_title"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="@dimen/margin_small"
-        android:text="water delivered to you"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/text_size_title"
-        android:textStyle="bold"
-        android:fontFamily="@font/roboto_bold"
-        android:gravity="center" />
-
-    <!-- Description -->
-    <TextView
-        android:id="@+id/tv_description"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/tv_subtitle"
-        android:layout_marginHorizontal="40dp"
-        android:layout_marginTop="@dimen/margin_medium"
-        android:text="@string/delivery_description"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/text_size_medium"
-        android:fontFamily="@font/r_regular"
-        android:gravity="center"
-        android:alpha="0.9" />
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
 
-    <!-- Get Started Button -->
-    <Button
-        android:id="@+id/btn_get_started"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
-        android:layout_alignParentBottom="true"
-        android:layout_marginHorizontal="@dimen/margin_xl"
-        android:layout_marginBottom="60dp"
-        android:background="@drawable/button_orange"
-        android:text="Get Started"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/text_size_large"
-        android:textStyle="bold"
-        android:fontFamily="@font/r_medium"
-        android:elevation="@dimen/elevation_medium" />
+        <!-- Top Header Logo -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-    <!-- Copyright -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="20dp"
-        android:text="© 2025 Sismoya"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/text_size_small"
-        android:fontFamily="@font/r_regular"
-        android:alpha="0.7" />
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/logo" />
 
-</RelativeLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="SISMOYA"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#000000" />
+
+        </LinearLayout>
+
+        <!-- Main Hero Image/Illustration -->
+        <ImageView
+            android:id="@+id/img_get_started"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_marginTop="40dp"
+            android:src="@drawable/round_container"
+            android:scaleType="fitCenter" />
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:text="@string/clean_water_tagline"
+            android:textColor="@color/black"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Subtitle / Description -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:gravity="center"
+            android:text="@string/delivery_description"
+            android:textColor="#666666"
+            android:textSize="14sp" />
+
+        <!-- Spacer to push buttons down -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="40dp" />
+
+        <!-- Get Started / Sign Up Button -->
+        <Button
+            android:id="@+id/btn_get_started"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:backgroundTint="#1E78D6"
+            android:text="Get Started"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="16dp" />
+
+        <!-- Login Option Line -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Already have an account? "
+                android:textColor="#555555"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_login_link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Log In"
+                android:textColor="#1E78D6"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

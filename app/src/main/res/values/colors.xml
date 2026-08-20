@@ -22,4 +22,9 @@
     <color name="button_dark">#4A4A4A</color>
     <color name="button_dark_pressed">#3A3A3A</color>
 
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#888888</color>
+    <color name="blue">#1A6FCB</color>
+
 </resources>

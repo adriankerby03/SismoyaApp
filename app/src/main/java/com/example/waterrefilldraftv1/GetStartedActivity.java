@@ -41,7 +41,7 @@ public class GetStartedActivity extends AppCompatActivity {
     private void setupClickListeners() {
         // Navigate to Launch screen when Get Started is clicked
         btnGetStarted.setOnClickListener(v -> {
-            Intent intent = new Intent(GetStartedActivity.this, LaunchActivity.class);
+            Intent intent = new Intent(GetStartedActivity.this, LoginActivity.class);
             startActivity(intent);
             finish(); // Close get started activity
         });

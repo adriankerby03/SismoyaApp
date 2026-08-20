@@ -1,15 +1,14 @@
 package com.example.waterrefilldraftv1;
 
-
-
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import android.os.Handler;
 
 /**
  * ResetPasswordActivity - Password reset screen
@@ -20,6 +19,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
 
     private EditText etNewPassword, etConfirmNewPassword;
     private Button btnResetPassword;
+    private ImageView btnBack;
     private UserDatabaseManager dbManager;
     private String userEmail;
 
@@ -50,6 +50,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
         etNewPassword = findViewById(R.id.et_new_password);
         etConfirmNewPassword = findViewById(R.id.et_confirm_new_password);
         btnResetPassword = findViewById(R.id.btn_reset_password);
+        btnBack = findViewById(R.id.btnBack);
     }
 
     /**
@@ -58,6 +59,11 @@ public class ResetPasswordActivity extends AppCompatActivity {
     private void setupClickListeners() {
         // Handle password reset
         btnResetPassword.setOnClickListener(v -> handleResetPassword());
+
+        // Top toolbar back button click listener
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
     }
 
     /**
@@ -134,4 +140,3 @@ public class ResetPasswordActivity extends AppCompatActivity {
         return true;
     }
 }
-

@@ -1,12 +1,11 @@
 package com.example.waterrefilldraftv1;
 
-
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,7 +18,9 @@ import androidx.appcompat.app.AppCompatActivity;
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private EditText etEmail;
-    private Button btnSendCode, btnBackToLogin;
+    private Button btnSendCode;
+    private TextView btnBackToLogin; // Fixed: Changed from Button to TextView
+    private ImageView btnBack;       // Added: Top navigation back button
     private UserDatabaseManager dbManager;
 
     @Override
@@ -46,6 +47,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.et_email);
         btnSendCode = findViewById(R.id.btn_send_code);
         btnBackToLogin = findViewById(R.id.btn_back_to_login);
+        btnBack = findViewById(R.id.btnBack);
     }
 
     /**
@@ -55,10 +57,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         // Handle send code request
         btnSendCode.setOnClickListener(v -> handleSendCode());
 
+        // Top navigation back arrow listener
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
+
         // Navigate back to login screen
-        btnBackToLogin.setOnClickListener(v -> {
-            finish(); // Go back to previous screen
-        });
+        btnBackToLogin.setOnClickListener(v -> finish());
     }
 
     /**

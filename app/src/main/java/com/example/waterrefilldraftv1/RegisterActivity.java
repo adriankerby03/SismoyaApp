@@ -1,7 +1,5 @@
 package com.example.waterrefilldraftv1;
 
-
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -9,19 +7,22 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * RegisterActivity - User registration screen
- * Collects user information and creates new account
- * Validates input and stores user data in temporary database
+ * Collects user information and registers new account via PHP API
  */
 public class RegisterActivity extends AppCompatActivity {
 
     private EditText etFirstName, etLastName, etEmail, etContactNo, etUsername, etPassword, etConfirmPassword;
     private Button btnSignUp;
     private TextView tvLogin;
-    private UserDatabaseManager dbManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,9 +33,6 @@ public class RegisterActivity extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
-
-        // Initialize database manager
-        dbManager = new UserDatabaseManager(this);
 
         initViews();
         setupClickListeners();
@@ -56,13 +54,11 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     /**
-     * Setup click listeners for buttons and text views
+     * Setup click listeners
      */
     private void setupClickListeners() {
-        // Handle registration
         btnSignUp.setOnClickListener(v -> handleRegistration());
 
-        // Navigate to login screen
         tvLogin.setOnClickListener(v -> {
             Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
             startActivity(intent);
@@ -71,11 +67,9 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     /**
-     * Handle user registration process
-     * Validates input and creates new user account
+     * Handle user registration process via Retrofit API Call
      */
     private void handleRegistration() {
-        // Get input values
         String firstName = etFirstName.getText().toString().trim();
         String lastName = etLastName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
@@ -84,37 +78,56 @@ public class RegisterActivity extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
         String confirmPassword = etConfirmPassword.getText().toString().trim();
 
-        // Validate input
         if (!validateInput(firstName, lastName, email, contactNo, username, password, confirmPassword)) {
             return;
         }
 
-        // Create user object
-        UserDatabaseManager.User newUser = new UserDatabaseManager.User(
-                firstName, lastName, email, contactNo, username, password
-        );
+        // Disable button to prevent double submits during network request
+        btnSignUp.setEnabled(false);
 
-        // Attempt to register user
-        if (dbManager.registerUser(newUser)) {
-            Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
+        // Prepare request payload
+        RegisterRequest request = new RegisterRequest(email, username, contactNo, password, firstName, lastName);
 
-            // Navigate to login screen
-            Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
-            startActivity(intent);
-            finish();
-        } else {
-            Toast.makeText(this, "Username or email already exists!", Toast.LENGTH_SHORT).show();
-        }
+        // Execute API call
+        RetrofitClient.getApiService().register(request).enqueue(new Callback<AuthResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<AuthResponse> call, @NonNull Response<AuthResponse> response) {
+                btnSignUp.setEnabled(true);
+
+                if (response.isSuccessful() && response.body() != null) {
+                    AuthResponse auth = response.body();
+
+                    if (!auth.isError()) {
+                        Toast.makeText(RegisterActivity.this, "Registration successful! Please log in.", Toast.LENGTH_SHORT).show();
+
+                        // Navigate to login screen
+                        Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        Toast.makeText(RegisterActivity.this, auth.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } else if (response.code() == 409) {
+                    Toast.makeText(RegisterActivity.this, "Username or Email already exists!", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(RegisterActivity.this, "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<AuthResponse> call, @NonNull Throwable t) {
+                btnSignUp.setEnabled(true);
+                Toast.makeText(RegisterActivity.this, "Connection failed: Check Wi-Fi or server IP", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     /**
      * Validate registration input
-     * @return true if all validations pass, false otherwise
      */
     private boolean validateInput(String firstName, String lastName, String email,
                                   String contactNo, String username, String password, String confirmPassword) {
 
-        // Check for empty fields
         if (TextUtils.isEmpty(firstName)) {
             etFirstName.setError("First name is required");
             etFirstName.requestFocus();
@@ -133,7 +146,6 @@ public class RegisterActivity extends AppCompatActivity {
             return false;
         }
 
-        // Validate email format
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etEmail.setError("Please enter a valid email");
             etEmail.requestFocus();
@@ -158,7 +170,6 @@ public class RegisterActivity extends AppCompatActivity {
             return false;
         }
 
-        // Check password length
         if (password.length() < 6) {
             etPassword.setError("Password must be at least 6 characters");
             etPassword.requestFocus();
@@ -171,7 +182,6 @@ public class RegisterActivity extends AppCompatActivity {
             return false;
         }
 
-        // Check if passwords match
         if (!password.equals(confirmPassword)) {
             etConfirmPassword.setError("Passwords do not match");
             etConfirmPassword.requestFocus();
@@ -179,5 +189,34 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         return true;
+    }
+
+    /**
+     * Inner Static Class: Request model serialized by Retrofit into JSON for registration
+     */
+    public static class RegisterRequest {
+        private String email;
+        private String username;
+        private String contact_no;
+        private String password;
+        private String first_name;
+        private String last_name;
+
+        public RegisterRequest(String email, String username, String contact_no,
+                               String password, String first_name, String last_name) {
+            this.email = email;
+            this.username = username;
+            this.contact_no = contact_no;
+            this.password = password;
+            this.first_name = first_name;
+            this.last_name = last_name;
+        }
+
+        public String getEmail() { return email; }
+        public String getUsername() { return username; }
+        public String getContactNo() { return contact_no; }
+        public String getPassword() { return password; }
+        public String getFirstName() { return first_name; }
+        public String getLastName() { return last_name; }
     }
 }

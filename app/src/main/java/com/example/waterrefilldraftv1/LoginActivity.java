@@ -7,19 +7,22 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * LoginActivity - User login screen
- * Authenticates users and navigates to dashboard
- * Provides forgot password functionality
+ * Authenticates users against PHP backend and navigates to dashboard
  */
 public class LoginActivity extends AppCompatActivity {
 
     private EditText etUsername, etPassword;
     private Button btnLogin;
     private TextView tvForgotPassword, tvRegister;
-    private UserDatabaseManager dbManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,9 +33,6 @@ public class LoginActivity extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
-
-        // Initialize database manager
-        dbManager = new UserDatabaseManager(this);
 
         initViews();
         setupClickListeners();
@@ -50,19 +50,16 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     /**
-     * Setup click listeners for buttons and text views
+     * Setup click listeners
      */
     private void setupClickListeners() {
-        // Handle login
         btnLogin.setOnClickListener(v -> handleLogin());
 
-        // Navigate to forgot password screen
         tvForgotPassword.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
             startActivity(intent);
         });
 
-        // Navigate to register screen
         tvRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             startActivity(intent);
@@ -70,43 +67,61 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     /**
-     * Handle user login process
-     * Validates credentials and navigates to dashboard on success
+     * Handle user login process via Retrofit API Call
      */
     private void handleLogin() {
-        // Get input values
         String usernameOrEmail = etUsername.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
-        // Validate input
         if (!validateInput(usernameOrEmail, password)) {
             return;
         }
 
-        // Attempt to login user
-        UserDatabaseManager.User user = dbManager.loginUser(usernameOrEmail, password);
+        // Disable button to prevent double-clicks during network call
+        btnLogin.setEnabled(false);
 
-        if (user != null) {
-            // Login successful
-            Toast.makeText(this, "Welcome " + user.firstName + "!", Toast.LENGTH_SHORT).show();
+        // Prepare request body
+        LoginRequest request = new LoginRequest(usernameOrEmail, password);
 
-            // Navigate to dashboard
-            Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-            intent.putExtra("user_name", user.firstName + " " + user.lastName);
-            intent.putExtra("user_email", user.email);
-            startActivity(intent);
-            finish(); // Close login activity
-        } else {
-            // Login failed
-            Toast.makeText(this, "Invalid username/email or password!", Toast.LENGTH_SHORT).show();
-        }
+        // Execute API call
+        RetrofitClient.getApiService().login(request).enqueue(new Callback<AuthResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<AuthResponse> call, @NonNull Response<AuthResponse> response) {
+                btnLogin.setEnabled(true);
+
+                if (response.isSuccessful() && response.body() != null) {
+                    AuthResponse auth = response.body();
+
+                    if (!auth.isError() && auth.getUser() != null) {
+                        Toast.makeText(LoginActivity.this, "Welcome " + auth.getUser().getFirstName() + "!", Toast.LENGTH_SHORT).show();
+
+                        // Navigate to Dashboard with API response data
+                        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+                        intent.putExtra("user_name", auth.getUser().getFirstName() + " " + auth.getUser().getLastName());
+                        intent.putExtra("user_email", auth.getUser().getEmail());
+                        intent.putExtra("jwt_token", auth.getToken());
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        Toast.makeText(LoginActivity.this, auth.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } else if (response.code() == 401) {
+                    Toast.makeText(LoginActivity.this, "Invalid username/email or password!", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(LoginActivity.this, "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<AuthResponse> call, @NonNull Throwable t) {
+                btnLogin.setEnabled(true);
+                Toast.makeText(LoginActivity.this, "Connection failed: Check Wi-Fi or server IP", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     /**
      * Validate login input
-     * @param usernameOrEmail Username or email input
-     * @param password Password input
-     * @return true if validation passes, false otherwise
      */
     private boolean validateInput(String usernameOrEmail, String password) {
         if (TextUtils.isEmpty(usernameOrEmail)) {
@@ -122,5 +137,26 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         return true;
+    }
+
+    /**
+     * Inner Static Class: Request model serialized by Retrofit into JSON
+     */
+    public static class LoginRequest {
+        private String identifier;
+        private String password;
+
+        public LoginRequest(String identifier, String password) {
+            this.identifier = identifier;
+            this.password = password;
+        }
+
+        public String getIdentifier() {
+            return identifier;
+        }
+
+        public String getPassword() {
+            return password;
+        }
     }
 }

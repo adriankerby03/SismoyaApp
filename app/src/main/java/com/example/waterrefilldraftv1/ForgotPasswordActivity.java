@@ -8,20 +8,23 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * ForgotPasswordActivity - Password recovery screen
- * Allows users to request password reset by email
- * Generates and sends verification code for password recovery
+ * Requests password reset OTP code from the PHP backend API
  */
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private EditText etEmail;
     private Button btnSendCode;
-    private TextView btnBackToLogin; // Fixed: Changed from Button to TextView
-    private ImageView btnBack;       // Added: Top navigation back button
-    private UserDatabaseManager dbManager;
+    private TextView btnBackToLogin;
+    private ImageView btnBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,9 +35,6 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
-
-        // Initialize database manager
-        dbManager = new UserDatabaseManager(this);
 
         initViews();
         setupClickListeners();
@@ -51,56 +51,67 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     }
 
     /**
-     * Setup click listeners for buttons
+     * Setup click listeners
      */
     private void setupClickListeners() {
-        // Handle send code request
         btnSendCode.setOnClickListener(v -> handleSendCode());
 
-        // Top navigation back arrow listener
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
         }
 
-        // Navigate back to login screen
         btnBackToLogin.setOnClickListener(v -> finish());
     }
 
     /**
-     * Handle send verification code process
-     * Validates email and generates reset code
+     * Handle send verification code process via Retrofit API Call
      */
     private void handleSendCode() {
-        // Get email input
         String email = etEmail.getText().toString().trim();
 
-        // Validate input
         if (!validateInput(email)) {
             return;
         }
 
-        // Check if email exists in database
-        if (dbManager.emailExists(email)) {
-            // Generate reset code
-            String resetCode = dbManager.generateResetCode(email);
+        btnSendCode.setEnabled(false);
 
-            // In a real app, you would send this code via email
-            // For now, we'll show it in a toast (for testing purposes)
-            Toast.makeText(this, "Reset code sent! Code: " + resetCode, Toast.LENGTH_LONG).show();
+        ForgotPasswordRequest request = new ForgotPasswordRequest(email);
 
-            // Navigate to verify code screen
-            Intent intent = new Intent(ForgotPasswordActivity.this, VerifyCodeActivity.class);
-            intent.putExtra("email", email);
-            startActivity(intent);
-        } else {
-            Toast.makeText(this, "Email not found! Please check your email address.", Toast.LENGTH_SHORT).show();
-        }
+        RetrofitClient.getApiService().forgotPassword(request).enqueue(new Callback<AuthResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<AuthResponse> call, @NonNull Response<AuthResponse> response) {
+                btnSendCode.setEnabled(true);
+
+                if (response.isSuccessful() && response.body() != null) {
+                    AuthResponse auth = response.body();
+
+                    if (!auth.isError()) {
+                        Toast.makeText(ForgotPasswordActivity.this, auth.getMessage(), Toast.LENGTH_SHORT).show();
+
+                        // Navigate to verify code screen with user's email
+                        Intent intent = new Intent(ForgotPasswordActivity.this, VerifyCodeActivity.class);
+                        intent.putExtra("email", email);
+                        startActivity(intent);
+                    } else {
+                        Toast.makeText(ForgotPasswordActivity.this, auth.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } else if (response.code() == 404) {
+                    Toast.makeText(ForgotPasswordActivity.this, "Email not found! Please check your email address.", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(ForgotPasswordActivity.this, "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<AuthResponse> call, @NonNull Throwable t) {
+                btnSendCode.setEnabled(true);
+                Toast.makeText(ForgotPasswordActivity.this, "Connection failed: Check Wi-Fi or server IP", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     /**
      * Validate email input
-     * @param email Email input to validate
-     * @return true if validation passes, false otherwise
      */
     private boolean validateInput(String email) {
         if (TextUtils.isEmpty(email)) {
@@ -109,7 +120,6 @@ public class ForgotPasswordActivity extends AppCompatActivity {
             return false;
         }
 
-        // Validate email format
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etEmail.setError("Please enter a valid email address");
             etEmail.requestFocus();
@@ -117,5 +127,20 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         }
 
         return true;
+    }
+
+    /**
+     * Inner Static Class: Request model serialized by Retrofit into JSON
+     */
+    public static class ForgotPasswordRequest {
+        private String email;
+
+        public ForgotPasswordRequest(String email) {
+            this.email = email;
+        }
+
+        public String getEmail() {
+            return email;
+        }
     }
 }
